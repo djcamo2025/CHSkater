@@ -5,17 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="The ice skating journey, skills and favourite moments of Cameron Harrison, known as CH Skater.">
     <title>CH Skater | Cameron Harrison</title>
-    <script>try { const t = localStorage.getItem("ch-skater-theme"); if (["purple","ice","rose","emerald","light","christmas","black","ocean","sunset","halloween"].includes(t)) document.documentElement.dataset.theme = t; } catch (_) {}</script>
+    <script src="theme-init.js"></script>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="themes.css">
+    <link rel="stylesheet" href="loading.css">
 </head>
 <body>
+    <div id="site-loader" class="site-loader" hidden role="status" aria-live="polite">
+        <div class="loader-snow" aria-hidden="true"></div>
+        <div class="loader-content">
+            <div class="loader-logo"><img src="ProfilePic.png" alt="" width="96" height="96"></div>
+            <div class="loader-brand">CH SKATER</div>
+            <p>Getting the ice ready…</p>
+            <div class="loader-track" aria-hidden="true"><div id="loader-fill"></div></div>
+            <span id="loader-percent" aria-hidden="true">0%</span>
+        </div>
+    </div>
+    <script src="loading.js"></script>
     <div class="snowfall" aria-hidden="true"></div>
     <canvas id="ice-trail" aria-hidden="true"></canvas>
 
     <nav class="topbar">
         <div class="brand">
             <img src="ProfilePic.png" alt="CH Skater profile picture" class="topbar-pic">
-            <h1>CH SKATER</h1>
+            <h1>CH SKATER</h1><span class="vip-badge" aria-label="VIP Gold">♛ VIP</span>
         </div>
         <div class="nav-links">
             <a href="#home">Home</a>
@@ -48,6 +61,7 @@
                     <button class="theme-option" type="button" data-theme-choice="ocean"><span class="theme-swatch swatch-ocean"></span> Deep Ocean</button>
                     <button class="theme-option" type="button" data-theme-choice="sunset"><span class="theme-swatch swatch-sunset"></span> Sunset</button>
                     <button class="theme-option" type="button" data-theme-choice="halloween"><span class="theme-swatch swatch-halloween"></span> Halloween</button>
+                    <button class="theme-option vip-option" type="button" data-theme-choice="vip" hidden><span class="theme-swatch swatch-vip"></span> VIP Gold ♛</button>
                 </div>
             </div>
         </div>
@@ -55,7 +69,18 @@
 
     <main>
         <section id="home" class="profile-section">
-            <img src="ProfilePic.png" alt="Cameron Harrison" class="Profile">
+            <div class="profile-portrait">
+                <img src="ProfilePic.png" alt="Cameron Harrison" class="Profile">
+                <svg class="vip-profile-crown" viewBox="0 0 80 66" aria-hidden="true" focusable="false">
+                    <defs><linearGradient id="profile-crown-gold" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0%" stop-color="#fff1ad"/><stop offset="45%" stop-color="#e9be50"/><stop offset="100%" stop-color="#94621b"/></linearGradient></defs>
+                    <g transform="translate(40 36)">
+                        <path d="M-33 -20 L-17 -7 L0 -31 L17 -7 L33 -20 L25 17 L-25 17 Z" fill="url(#profile-crown-gold)" stroke="#ffdf80" stroke-width="1.5" stroke-linejoin="round"/>
+                        <rect x="-25" y="17" width="50" height="7" rx="3" fill="url(#profile-crown-gold)" stroke="#ffe59a"/>
+                        <g fill="#ffe59a"><circle cx="-33" cy="-20" r="4"/><circle cy="-31" r="4"/><circle cx="33" cy="-20" r="4"/></g>
+                        <path d="M0 -7 L6 2 L0 11 L-6 2 Z" fill="#fff3b5" stroke="#b58b34"/>
+                    </g>
+                </svg>
+            </div>
             <span class="profile-tag">ICE SKATING PROFILE</span>
             <h2 class="name">CH Skater</h2>
             <p class="profile-subtitle">Cameron Harrison · Hockey skater</p>
@@ -127,7 +152,7 @@
             </div>
 
             <div class="qa-container">
-                <details class="qa-card">
+                <details class="qa-card" name="skater-faq">
                     <summary>
                         <span class="qa-number">01</span>
                         <span class="qa-question">Who am I?</span>
@@ -138,7 +163,7 @@
                     </div>
                 </details>
 
-                <details class="qa-card">
+                <details class="qa-card" name="skater-faq">
                     <summary>
                         <span class="qa-number">02</span>
                         <span class="qa-question">What tricks can I do?</span>
@@ -153,7 +178,7 @@
                     </div>
                 </details>
 
-                <details class="qa-card">
+                <details class="qa-card" name="skater-faq">
                     <summary>
                         <span class="qa-number">03</span>
                         <span class="qa-question">Figure skates or hockey skates?</span>
@@ -164,7 +189,7 @@
                     </div>
                 </details>
 
-                <details class="qa-card">
+                <details class="qa-card" name="skater-faq">
                     <summary>
                         <span class="qa-number">04</span>
                         <span class="qa-question">When did I start skating?</span>
@@ -175,7 +200,7 @@
                     </div>
                 </details>
 
-                <details class="qa-card">
+                <details class="qa-card" name="skater-faq">
                     <summary>
                         <span class="qa-number">05</span>
                         <span class="qa-question">What do I enjoy most about skating?</span>
@@ -196,7 +221,12 @@
         <p>© 2026 CH Skater. All rights reserved.</p>
         <span>Keep moving forward. Keep enjoying the ice. ⛸️</span>
     </footer>
-
+    <div id="vip-toast" class="vip-toast" role="status" aria-live="polite" hidden><span aria-hidden="true">♛</span><strong>VIP MODE UNLOCKED</strong><p>Achievement unlocked: The Ice Elite</p><button type="button" id="vip-dismiss">Continue</button></div>
     <script src="script.js"></script>
+
+
+    
+
+
 </body>
 </html>

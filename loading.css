@@ -1,0 +1,18 @@
+/* CH Skater loading screen */
+html.site-loading { overflow: hidden; }
+.site-loader[hidden] { display: none; }
+.site-loader { position: fixed; inset: 0; z-index: 10001; display: grid; place-items: center; overflow: hidden; background: var(--theme-page); color: var(--theme-text); transition: opacity .4s ease; }
+.site-loader.loader-exit { opacity: 0; pointer-events: none; }
+.loader-content { position: relative; text-align: center; width: min(80vw, 300px); }
+.loader-logo { position: relative; width: 116px; height: 116px; margin: 0 auto 26px; display: grid; place-items: center; border-radius: 50%; box-shadow: 0 0 35px var(--theme-glow); }
+.loader-logo img { border-radius: 50%; object-fit: cover; }
+.loader-logo::after { content: ""; position: absolute; inset: 0; border: 3px solid var(--theme-border); border-top-color: var(--theme-accent); border-right-color: var(--theme-accent); border-radius: 50%; animation: loader-spin 1.1s linear infinite; }
+.loader-brand { font-size: clamp(25px, 7vw, 36px); font-weight: 800; letter-spacing: 5px; color: var(--theme-accent-light); }
+.loader-content p { color: var(--theme-muted); font-size: 14px; margin: 12px 0 24px; }
+.loader-track { height: 6px; background: var(--theme-border); border-radius: 10px; overflow: hidden; }
+#loader-fill { height: 100%; width: 0; background: var(--theme-accent); border-radius: inherit; transition: width .12s linear; }
+#loader-percent { display: block; margin-top: 12px; font-size: 12px; color: var(--theme-muted); font-variant-numeric: tabular-nums; }
+.loader-snow { position: absolute; inset: -100% 0 0; background-image: radial-gradient(2px 2px at 30px 40px, var(--theme-accent-light) 50%, transparent 100%), radial-gradient(3px 3px at 130px 150px, var(--theme-accent-light) 50%, transparent 100%); background-size: 220px 220px; opacity: .35; animation: loader-snow 8s linear infinite; pointer-events: none; }
+@keyframes loader-spin { to { transform: rotate(360deg); } }
+@keyframes loader-snow { to { transform: translateY(50%); } }
+@media (prefers-reduced-motion: reduce) { .site-loader { display: none; } }

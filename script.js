@@ -1,5 +1,4 @@
-
-        (() => {
+(() => {
             const canvas = document.getElementById("ice-trail");
             if (!canvas) return;
             if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
@@ -34,7 +33,7 @@
                             vy: (Math.random() - .5) * .7,
                             life: 1, decay: .018 + Math.random() * .018,
                             size: 1.2 + Math.random() * 2.2,
-                            hue: 190 + Math.random() * 55
+                            hue: document.documentElement.dataset.theme === "vip" ? 38 + Math.random() * 15 : 190 + Math.random() * 55
                         });
                     }
                 }
@@ -67,8 +66,7 @@
             animate();
         })();
 
-
-        (() => {
+(() => {
             const toggle = document.getElementById("theme-toggle");
             const panel = document.getElementById("theme-panel");
             const options = document.querySelectorAll("[data-theme-choice]");
@@ -76,8 +74,12 @@
 
             const themes = ["purple", "ice", "rose", "emerald", "light", "christmas", "black", "ocean", "sunset", "halloween"];
 
+            let vipUnlocked = false;
+            try { vipUnlocked = localStorage.getItem("ch-skater-vip") === "1"; } catch (_) {}
+            const vipOption = panel.querySelector('[data-theme-choice="vip"]');
+            if (vipUnlocked) vipOption.hidden = false;
             function applyTheme(theme) {
-                const selected = themes.includes(theme) ? theme : "purple";
+                const selected = (themes.includes(theme) || (theme === "vip" && vipUnlocked)) ? theme : "purple";
                 document.documentElement.dataset.theme = selected;
                 try { localStorage.setItem("ch-skater-theme", selected); } catch (_) {}
                 options.forEach(option => {
@@ -90,6 +92,20 @@
             let savedTheme = "purple";
             try { savedTheme = localStorage.getItem("ch-skater-theme") || "purple"; } catch (_) {}
             applyTheme(savedTheme);
+            const profile = document.querySelector('.profile-section .Profile');
+            const toast = document.getElementById('vip-toast');
+            let clicks = 0, toastTimer;
+            function dismissVip() { toast.hidden = true; clearTimeout(toastTimer); }
+            document.getElementById('vip-dismiss').addEventListener('click', dismissVip);
+            profile.addEventListener('click', () => {
+                if (vipUnlocked || ++clicks < 5) return;
+                vipUnlocked = true;
+                try { localStorage.setItem('ch-skater-vip', '1'); } catch (_) {}
+                vipOption.hidden = false;
+                applyTheme('vip');
+                toast.hidden = false;
+                toastTimer = setTimeout(dismissVip, 7000);
+            });
 
             toggle.addEventListener("click", () => {
                 const opening = panel.hidden;
@@ -115,3 +131,13 @@
                 }
             });
         })();
+
+// Keep only one FAQ open, including in older browsers.
+    document.querySelectorAll('.qa-container .qa-card').forEach(card => {
+        card.addEventListener('toggle', () => {
+            if (!card.open) return;
+            document.querySelectorAll('.qa-container .qa-card[open]').forEach(other => {
+                if (other !== card) other.open = false;
+            });
+        });
+    });

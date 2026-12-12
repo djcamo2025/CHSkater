@@ -1,0 +1,1 @@
+try { const t = localStorage.getItem("ch-skater-theme"); if (["purple","ice","rose","emerald","light","christmas","black","ocean","sunset","halloween"].includes(t) || (t === "vip" && localStorage.getItem("ch-skater-vip") === "1")) document.documentElement.dataset.theme = t; } catch (_) {}
