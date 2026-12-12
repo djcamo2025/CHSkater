@@ -342,3 +342,7 @@ html[data-theme="vip"] #home.profile-section { padding-top: 85px; }
 html[data-theme="vip"] :is(img.Profile, img.topbar-pic, .loader-logo img) {
     filter: grayscale(1) sepia(1) saturate(2.6) hue-rotate(5deg) contrast(1.12) brightness(1.08);
 }
+
+/* Allow rapid taps on the portrait without double-tap zoom or image callouts. */
+.profile-portrait, .profile-portrait .Profile { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-user-drag: none; }
+@media (hover: none) { .profile-portrait .Profile:hover { transform: none; } }

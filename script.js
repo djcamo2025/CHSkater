@@ -97,7 +97,7 @@
             let clicks = 0, toastTimer;
             function dismissVip() { toast.hidden = true; clearTimeout(toastTimer); }
             document.getElementById('vip-dismiss').addEventListener('click', dismissVip);
-            profile.addEventListener('click', () => {
+            function countVipTap() {
                 if (vipUnlocked || ++clicks < 5) return;
                 vipUnlocked = true;
                 try { localStorage.setItem('ch-skater-vip', '1'); } catch (_) {}
@@ -105,6 +105,26 @@
                 applyTheme('vip');
                 toast.hidden = false;
                 toastTimer = setTimeout(dismissVip, 7000);
+            }
+            // Count a completed tap once, without counting scrolls or synthetic clicks twice.
+            let lastTouch = -Infinity;
+            let start = null;
+            profile.addEventListener('touchstart', event => {
+                start = event.touches.length === 1 ? {x: event.touches[0].clientX, y: event.touches[0].clientY} : null;
+            }, {passive: true});
+            profile.addEventListener('touchcancel', () => { start = null; });
+            profile.addEventListener('touchend', event => {
+                const point = event.changedTouches[0];
+                const valid = start && point && event.touches.length === 0 && Math.hypot(point.clientX - start.x, point.clientY - start.y) < 15;
+                start = null;
+                lastTouch = performance.now();
+                if (!valid) return;
+                if (event.cancelable) event.preventDefault();
+                countVipTap();
+            }, {passive: false});
+            profile.addEventListener('click', event => {
+                if (performance.now() - lastTouch < 800 && event.detail !== 0) return;
+                countVipTap();
             });
 
             toggle.addEventListener("click", () => {
