@@ -1,0 +1,719 @@
+/* =========================
+   GLOBAL
+========================= */
+
+:root {
+    color-scheme: dark;
+    --purple: #c77dff;
+    --purple-light: #d8a5ff;
+    --glass-bg: rgba(255, 255, 255, 0.055);
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --text-muted: #c9bfd6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #f8f3ff;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.22), transparent 35%),
+        radial-gradient(circle at 85% 65%, rgba(99, 102, 241, 0.16), transparent 40%),
+        linear-gradient(135deg, #0b0615, #160b2c, #080d25);
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 76px;
+    padding: 0 8%;
+    background: rgba(24, 13, 43, 0.72);
+    border-bottom: 1px solid var(--glass-border);
+    -webkit-backdrop-filter: blur(25px) saturate(150%);
+    backdrop-filter: blur(25px) saturate(150%);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.topbar h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.topbar-pic {
+    display: block;
+    flex: 0 0 auto;
+    width: 43px;
+    height: 43px;
+    object-fit: cover;
+    border: 2px solid rgba(220, 180, 255, 0.85);
+    border-radius: 50%;
+    box-shadow: 0 0 14px rgba(199, 125, 255, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.topbar-pic:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 20px rgba(199, 125, 255, 0.5);
+}
+
+.topbar nav,
+.topbar .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.topbar a {
+    position: relative;
+    color: #c7b8d8;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.topbar a::after {
+    position: absolute;
+    right: 0;
+    bottom: -7px;
+    left: 0;
+    height: 2px;
+    content: "";
+    background: var(--purple);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+
+.topbar a:hover,
+.topbar a:focus-visible {
+    color: #fff;
+}
+
+.topbar a:hover::after,
+.topbar a:focus-visible::after {
+    transform: scaleX(1);
+}
+
+/* =========================
+   MAIN PROFILE SECTION
+   Add class="profile-section" to the main profile section.
+   The fallback keeps older HTML working.
+========================= */
+
+.profile-section,
+section:not(.qa-section) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 85vh;
+    padding: 75px 20px;
+    text-align: center;
+}
+
+/* =========================
+   PROFILE IMAGE
+========================= */
+
+.Profile {
+    display: block;
+    width: 225px;
+    height: 225px;
+    object-fit: cover;
+    border: 3px solid rgba(220, 180, 255, 0.85);
+    border-radius: 50%;
+    box-shadow: 0 0 18px rgba(199, 125, 255, 0.35), 0 0 45px rgba(128, 47, 142, 0.18);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.Profile:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 25px rgba(199, 125, 255, 0.7), 0 0 65px rgba(128, 47, 142, 0.3);
+}
+
+/* =========================
+   NAME
+========================= */
+
+.name {
+    margin: 25px 0 10px;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-shadow: 0 0 15px rgba(199, 125, 255, 0.35);
+}
+
+/* =========================
+   BIO GLASS CARD
+========================= */
+
+.bio {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    margin-top: 18px;
+    padding: 28px;
+    color: #d5c8e5;
+    font-size: 15px;
+    line-height: 1.85;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-top-color: rgba(255, 255, 255, 0.22);
+    border-radius: 20px;
+    -webkit-backdrop-filter: blur(25px) saturate(140%);
+    backdrop-filter: blur(25px) saturate(140%);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+}
+
+.bio:hover {
+    border-color: rgba(199, 125, 255, 0.4);
+    background: rgba(255, 255, 255, 0.075);
+    transform: translateY(-2px);
+}
+
+.bio h2 {
+    margin-top: 0;
+    color: #fff;
+}
+
+/* =========================
+   SOCIAL BUTTONS
+========================= */
+
+.socials {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.socials a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 12px 24px;
+    color: #fff;
+    text-decoration: none;
+    background: rgba(168, 85, 247, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.socials a:hover,
+.socials a:focus-visible {
+    background: rgba(168, 85, 247, 0.3);
+    border-color: rgba(220, 180, 255, 0.6);
+    box-shadow: 0 8px 25px rgba(168, 85, 247, 0.22);
+    transform: translateY(-3px);
+}
+
+/* =========================
+   Q&A SECTION
+========================= */
+
+.qa-section {
+    width: min(100% - 32px, 780px);
+    margin: 40px auto 65px;
+    padding: 40px 20px;
+}
+
+.qa-heading {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.qa-tag {
+    display: inline-block;
+    padding: 8px 17px;
+    color: #d8a5ff;
+    font-size: 11px;
+    letter-spacing: 2px;
+    background: rgba(199, 125, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 30px;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+
+.qa-heading h2 {
+    margin: 18px 0 10px;
+    color: #fff;
+    font-size: 31px;
+}
+
+.qa-heading h2 span {
+    color: var(--purple);
+}
+
+.qa-heading p {
+    color: #a99bb8;
+    font-size: 14px;
+}
+
+.qa-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.qa-card {
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 15px;
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    backdrop-filter: blur(20px) saturate(140%);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.qa-card:hover {
+    background: rgba(168, 85, 247, 0.09);
+    border-color: rgba(199, 125, 255, 0.4);
+}
+
+.qa-card[open] {
+    background: rgba(130, 75, 175, 0.16);
+    border-color: rgba(199, 125, 255, 0.5);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.qa-card summary {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 60px;
+    padding: 19px 20px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.qa-card summary::-webkit-details-marker {
+    display: none;
+}
+
+.qa-card summary::marker {
+    content: "";
+}
+
+.qa-card summary:focus-visible,
+.topbar a:focus-visible,
+.socials a:focus-visible {
+    outline: 2px solid var(--purple-light);
+    outline-offset: 4px;
+}
+
+.qa-number {
+    flex: 0 0 auto;
+    color: #bd83f5;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.qa-question {
+    flex: 1;
+    color: #f5edff;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.qa-arrow {
+    flex: 0 0 auto;
+    color: var(--purple);
+    font-size: 21px;
+    transition: transform 0.3s ease;
+}
+
+.qa-card[open] .qa-arrow {
+    transform: rotate(180deg);
+}
+
+.qa-answer {
+    padding: 0 20px 20px 49px;
+    animation: qaFade 0.25s ease;
+}
+
+.qa-answer p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+@keyframes qaFade {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    width: 100%;
+    padding: 28px 20px;
+    color: #91829f;
+    font-size: 13px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.025);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+}
+
+/* =========================
+   RESPONSIVE LAYOUT
+========================= */
+
+@media (max-width: 600px) {
+    .topbar {
+        min-height: 66px;
+        height: auto;
+        gap: 12px;
+        padding: 10px 14px;
+    }
+
+    .brand {
+        gap: 8px;
+    }
+
+    .topbar h1 {
+        font-size: 15px;
+        letter-spacing: 1.5px;
+    }
+
+    .topbar-pic {
+        width: 36px;
+        height: 36px;
+    }
+
+    .topbar nav,
+    .topbar .nav-links {
+        gap: 12px;
+    }
+
+    .topbar a {
+        font-size: 12px;
+    }
+
+    .topbar a::after {
+        bottom: -5px;
+    }
+
+    .profile-section,
+    section:not(.qa-section) {
+        min-height: 75vh;
+        padding: 55px 16px;
+    }
+
+    .Profile {
+        width: 185px;
+        height: 185px;
+    }
+
+    .name {
+        font-size: 31px;
+    }
+
+    .bio {
+        padding: 21px;
+    }
+
+    .qa-section {
+        width: min(100% - 20px, 780px);
+        margin: 30px auto 45px;
+        padding: 30px 10px;
+    }
+
+    .qa-heading h2 {
+        font-size: 25px;
+    }
+
+    .qa-card summary {
+        gap: 12px;
+        padding: 17px;
+    }
+
+    .qa-question {
+        font-size: 14px;
+    }
+
+    .qa-answer {
+        padding: 0 17px 18px 43px;
+    }
+}
+
+@media (max-width: 380px) {
+    .topbar {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .topbar nav,
+    .topbar .nav-links {
+        justify-content: center;
+        width: 100%;
+        padding-bottom: 4px;
+    }
+
+    .topbar a {
+        margin: 0;
+    }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==============================
+   Q&A ANIMATIONS
+============================== */
+
+/* Q&A card entrance */
+.qa-card {
+    opacity: 0;
+    animation: qa-enter 0.8s ease forwards;
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+.qa-card:nth-child(1) {
+    animation-delay: 0.15s;
+}
+
+.qa-card:nth-child(2) {
+    animation-delay: 0.35s;
+}
+
+.qa-card:nth-child(3) {
+    animation-delay: 0.55s;
+}
+
+@keyframes qa-enter {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hover effect */
+.qa-card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow:
+        0 12px 35px rgba(150, 80, 255, 0.25),
+        0 0 18px rgba(180, 120, 255, 0.15);
+    border-color: rgba(190, 140, 255, 0.7);
+}
+
+/* Question heading */
+.qa-card summary {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    list-style: none;
+}
+
+.qa-card summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Arrow animation */
+.qa-arrow {
+    margin-left: auto;
+    display: inline-block;
+    transition: transform 0.4s ease;
+}
+
+.qa-card[open] .qa-arrow {
+    transform: rotate(180deg);
+}
+
+/* Answer reveal */
+.qa-answer {
+    animation: answer-reveal 0.45s ease both;
+}
+
+@keyframes answer-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Question hover colour */
+.qa-question {
+    transition: color 0.3s ease;
+}
+
+.qa-card:hover .qa-question {
+    color: #c9a0ff;
+}
+
+/* Keyboard accessibility */
+.qa-card summary:focus-visible {
+    outline: 2px solid #c9a0ff;
+    outline-offset: 5px;
+    border-radius: 8px;
+}
+
+
+/* ==============================
+   FALLING SNOW EFFECT
+============================== */
+
+.snowfall {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.snowfall::before,
+.snowfall::after {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 200%;
+    pointer-events: none;
+    background-repeat: repeat;
+}
+
+/* Small snowflakes */
+.snowfall::before {
+    opacity: 0.65;
+    background-image:
+        radial-gradient(3px 3px at 40px 60px, white 50%, transparent 100%),
+        radial-gradient(2px 2px at 120px 180px, white 50%, transparent 100%),
+        radial-gradient(3px 3px at 220px 100px, white 50%, transparent 100%),
+        radial-gradient(2px 2px at 300px 250px, white 50%, transparent 100%),
+        radial-gradient(3px 3px at 380px 150px, white 50%, transparent 100%);
+
+    background-size: 400px 400px;
+    animation: snowfall-slow 12s linear infinite;
+}
+
+/* Larger, slower snowflakes */
+.snowfall::after {
+    opacity: 0.4;
+    background-image:
+        radial-gradient(5px 5px at 80px 100px, white 50%, transparent 100%),
+        radial-gradient(4px 4px at 200px 220px, white 50%, transparent 100%),
+        radial-gradient(5px 5px at 320px 60px, white 50%, transparent 100%);
+
+    background-size: 450px 450px;
+    animation: snowfall-fast 18s linear infinite;
+}
+
+@keyframes snowfall-slow {
+    from {
+        transform: translateY(0) translateX(0);
+    }
+
+    to {
+        transform: translateY(50%) translateX(35px);
+    }
+}
+
+@keyframes snowfall-fast {
+    from {
+        transform: translateY(0) translateX(0);
+    }
+
+    to {
+        transform: translateY(50%) translateX(-45px);
+    }
+}
+
+
+/* ==============================
+   REDUCED MOTION ACCESSIBILITY
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .qa-card,
+    .qa-answer {
+        animation: none;
+        opacity: 1;
+    }
+
+    .qa-card,
+    .qa-arrow,
+    .qa-question {
+        transition: none;
+    }
+
+    .snowfall {
+        display: none;
+    }
+}
