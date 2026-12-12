@@ -3,94 +3,185 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Profile</title>
-
+    <meta name="description" content="The ice skating journey, skills and favourite moments of Cameron Harrison, known as CH Skater.">
+    <title>CH Skater | Cameron Harrison</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
     <div class="snowfall" aria-hidden="true"></div>
 
     <nav class="topbar">
         <div class="brand">
-            <img src="ProfilePic.png" alt="My profile picture" class="topbar-pic">
-            <h1>CH Skater</h1>
+            <img src="ProfilePic.png" alt="CH Skater profile picture" class="topbar-pic">
+            <h1>CH SKATER</h1>
+        </div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#journey">My Journey</a>
+            <a href="#qa">FAQs</a>
+            <a href="#top-video">Video</a>
         </div>
     </nav>
 
-    <section id="home">
+    <main>
+        <section id="home" class="profile-section">
+            <img src="ProfilePic.png" alt="Cameron Harrison" class="Profile">
+            <span class="profile-tag">ICE SKATING PROFILE</span>
+            <h2 class="name">CH Skater</h2>
+            <p class="profile-subtitle">Cameron Harrison · Hockey skater</p>
+            <div class="bio" id="about">
+                <p>
+                    Welcome to my skating profile! I'm Cameron, also known as CH Skater.
+                    This is where I share my ice-skating journey, the skills I'm learning
+                    and the moments that make skating so enjoyable.
+                </p>
+            </div>
+            <a class="scroll-link" href="#journey">Discover my journey <span>↓</span></a>
+        </section>
 
-        <img src="ProfilePic.png"
-             alt="My profile picture"
-             class="Profile">
+        <section class="journey-section" id="journey">
+            <div class="section-heading">
+                <span class="section-tag">MY STORY</span>
+                <h2>My Skating <span>Journey</span></h2>
+                <p>One year on the ice, and still finding new reasons to love it.</p>
+            </div>
 
-        <h2 class="name">CH Skater</h2>
-
-        <div class="bio" id="about">
-            <p>
-                Hey! Welcome to my personal website.
-                Thanks for visiting my profile!
-            </p>
-        </div>
-
-    </section>
-
-    <section class="qa-section" id="qa">
-
-        <div class="qa-heading">
-            <span class="qa-tag">GET TO KNOW ME</span>
-            <h2>Frequently Asked <span>Questions</span></h2>
-            <p>A little more about me, my interests and my journey.</p>
-        </div>
-
-        <div class="qa-container">
-
-            <details class="qa-card">
-                <summary>
-                    <span class="qa-number">01</span>
-                    <span class="qa-question">Who am I?</span>
-                    <span class="qa-arrow">⌄</span>
-                </summary>
-
-                <div class="qa-answer">
-                    <p>I'm Cameron, a Level 4 ice skater!</p>
-                </div>
-            </details>
-
-            <details class="qa-card">
-                <summary>
-                    <span class="qa-number">02</span>
-                    <span class="qa-question">What tricks can I do?</span>
-                    <span class="qa-arrow">⌄</span>
-                </summary>
-
-                <div class="qa-answer">
+            <div class="journey-grid">
+                <article class="journey-card journey-story">
+                    <span class="card-kicker">HOW IT STARTED</span>
+                    <h3>It began at Winter Wonderland</h3>
                     <p>
-                        I can do various tricks, including hockey stops,
-                        running on ice, backwards skating, stopping on
-                        one foot and much more!
+                        My ice-skating journey began at Winter Wonderland in 2025.
+                        What started as an experience on the ice became something
+                        I wanted to keep doing. I've now been skating for around
+                        one year, and I'm continuing to build my confidence and ability.
                     </p>
-                </div>
-            </details>
+                    <p>
+                        What I love most is that skating is fun and gives me something
+                        positive to focus on for the future. It makes me happy to know
+                        I'm learning to do something that feels impressive, and every
+                        bit of progress gives me another reason to keep going.
+                    </p>
+                </article>
 
-            <details class="qa-card">
-                <summary>
-                    <span class="qa-number">03</span>
-                    <span class="qa-question">Figure skates or hockey skates?</span>
-                    <span class="qa-arrow">⌄</span>
-                </summary>
+                <article class="journey-card journey-highlight">
+                    <span class="card-kicker">MY SKATING SO FAR</span>
+                    <div class="stat">
+                        <strong>1</strong>
+                        <span>Year skating</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <strong>2025</strong>
+                        <span>Where my journey began</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <strong>Hockey</strong>
+                        <span>My skate of choice</span>
+                    </div>
+                </article>
+            </div>
 
-                <div class="qa-answer">
-                    <p>Hockey skates, always! LOL 😂</p>
-                </div>
-            </details>
+            <div class="journey-note">
+                <span class="note-icon">✦</span>
+                <p><strong>My goal:</strong> Keep improving, enjoy every session and see how far I can take my skating.</p>
+            </div>
+        </section>
 
-        </div>
-    </section>
+        <section class="qa-section" id="qa">
+            <div class="qa-heading">
+                <span class="qa-tag">GET TO KNOW ME</span>
+                <h2>Frequently Asked <span>Questions</span></h2>
+                <p>A little more about me, my interests and my skating.</p>
+            </div>
+
+            <div class="qa-container">
+                <details class="qa-card">
+                    <summary>
+                        <span class="qa-number">01</span>
+                        <span class="qa-question">Who am I?</span>
+                        <span class="qa-arrow">⌄</span>
+                    </summary>
+                    <div class="qa-answer">
+                        <p>I'm Cameron, a Level 4 ice skater!</p>
+                    </div>
+                </details>
+
+                <details class="qa-card">
+                    <summary>
+                        <span class="qa-number">02</span>
+                        <span class="qa-question">What tricks can I do?</span>
+                        <span class="qa-arrow">⌄</span>
+                    </summary>
+                    <div class="qa-answer">
+                        <p>
+                            I can do various skills, including hockey stops, running on ice,
+                            backwards skating and stopping on one foot, with more to learn
+                            as I continue improving!
+                        </p>
+                    </div>
+                </details>
+
+                <details class="qa-card">
+                    <summary>
+                        <span class="qa-number">03</span>
+                        <span class="qa-question">Figure skates or hockey skates?</span>
+                        <span class="qa-arrow">⌄</span>
+                    </summary>
+                    <div class="qa-answer">
+                        <p>Hockey skates, always! LOL 😂</p>
+                    </div>
+                </details>
+
+                <details class="qa-card">
+                    <summary>
+                        <span class="qa-number">04</span>
+                        <span class="qa-question">When did I start skating?</span>
+                        <span class="qa-arrow">⌄</span>
+                    </summary>
+                    <div class="qa-answer">
+                        <p>I started my skating journey at Winter Wonderland in 2025.</p>
+                    </div>
+                </details>
+
+                <details class="qa-card">
+                    <summary>
+                        <span class="qa-number">05</span>
+                        <span class="qa-question">What do I enjoy most about skating?</span>
+                        <span class="qa-arrow">⌄</span>
+                    </summary>
+                    <div class="qa-answer">
+                        <p>
+                            I love that it's fun, gives me something to focus on for the future
+                            and makes me happy when I realise I can do something impressive.
+                        </p>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section class="top-video-section" id="top-video">
+            <div class="video-heading">
+                <span class="video-tag">🏆 FEATURED VIDEO</span>
+                <h2>TOP 1 <span>VIDEO</span></h2>
+                <p>Watch one of my favourite ice-skating moments!</p>
+            </div>
+
+            <div class="top1-section">
+                <h3>🏆 My Top 1 Video</h3>
+                <p>Check out my best skating video!</p>
+                <video class="top1-video" controls preload="metadata">
+                    <source src="Top1.mp4" type="video/mp4">
+                    Your browser does not support videos.
+                </video>
+            </div>
+        </section>
+    </main>
 
     <footer>
-        © 2026 CH Skater. All rights reserved.
+        <p>© 2026 CH Skater. All rights reserved.</p>
+        <span>Keep moving forward. Keep enjoying the ice. ⛸️</span>
     </footer>
-
 </body>
 </html>
